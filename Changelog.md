@@ -1,5 +1,10 @@
 # YoutubeDLSharp Changelog
 
+### v.2.0.0
+- **Breaking:** The library targets `net8.0` only. .NET Framework and .NET Standard users stay on 1.x.
+- **Breaking:** JSON handling uses `System.Text.Json` instead of `Newtonsoft.Json`. The public converter classes and metadata attributes use `System.Text.Json` types.
+- **New:** Trimming and native AOT support.
+
 ### v.1.2.0 (2026-01)
 - **New**/ **Changed:** Include new and changed yt-dlp options (version 2025-12-08).
 - **New:** Better support for options with multiple values via StringVals. Fixes `--alias`, `--replace-in-metadata`.
