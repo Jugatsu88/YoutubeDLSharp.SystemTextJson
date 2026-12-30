@@ -1,7 +1,7 @@
 # YoutubeDLSharp Changelog
 
 ### v.2.0.0
-- **Breaking:** The library targets `net8.0` only. .NET Framework and .NET Standard users stay on 1.x.
+- **Breaking:** The library targets `net8.0`, `net9.0`, `net10.0` and `net11.0`. .NET Framework and .NET Standard users stay on 1.x.
 - **Breaking:** JSON handling uses `System.Text.Json` instead of `Newtonsoft.Json`. The public converter classes and metadata attributes use `System.Text.Json` types.
 - **New:** Trimming and native AOT support.
 
