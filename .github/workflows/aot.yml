@@ -1,10 +1,6 @@
 name: Build and test
 
-on:
-  push:
-    branches: [master, aot-check]
-  pull_request:
-  workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
@@ -25,10 +21,10 @@ jobs:
             9.0.x
             10.0.x
             11.0.x
-      - name: Build the library for every target
+      - name: Build the library
         run: dotnet build YoutubeDLSharp -c Release
       # The download and metadata tests need a video site, which refuses CI servers.
-      - name: Test every target
+      - name: Test on .NET 8, 9, 10 and 11
         run: dotnet test YoutubeDLSharp.Tests -c Release --filter "FullyQualifiedName!~DownloadTests&FullyQualifiedName!~MetadataTests"
 
   aot:
