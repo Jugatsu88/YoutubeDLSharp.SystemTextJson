@@ -1,0 +1,39 @@
+name: Native AOT
+
+on:
+  push:
+    branches: [master, aot-check]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aot:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            rid: linux-x64
+          - os: windows-latest
+            rid: win-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish with native AOT
+        run: dotnet publish YoutubeDLSharp.AotCheck -c Release -r ${{ matrix.rid }} -o aot
+      - name: Run against the saved yt-dlp reply
+        run: ./aot/YoutubeDLSharp.AotCheck
+        shell: bash
+      # Video sites often refuse requests from CI servers, so this one only informs.
+      - name: Run against the real site (may be blocked)
+        run: ./aot/YoutubeDLSharp.AotCheck
+        shell: bash
+        continue-on-error: true
+        env:
+          AOT_CHECK_LIVE: "1"
