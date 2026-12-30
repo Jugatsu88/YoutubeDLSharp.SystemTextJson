@@ -220,9 +220,8 @@ namespace YoutubeDLSharp
 
         private static void SetUnixExecPerms(string filename)
         {
-            if (OSHelper.IsWindows) return;
-            if (!OSHelper.IsWindows)
-                File.SetUnixFileMode(filename, UnixFileMode.UserExecute | UnixFileMode.UserRead | UnixFileMode.UserWrite);
+            if (OperatingSystem.IsWindows()) return;
+            File.SetUnixFileMode(filename, UnixFileMode.UserExecute | UnixFileMode.UserRead | UnixFileMode.UserWrite);
         }
 
         private static HttpClient GetHttpClient()
